@@ -1,0 +1,46 @@
+{
+  "name": "tokyo-horizon",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "description": "东京地平线 — 基于 Blender 与 Three.js WebGPU 的开放世界赛车游戏",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5173",
+    "desktop": "vite build && electron .",
+    "pack:win": "vite build && electron-builder --win --x64"
+  },
+  "dependencies": {
+    "three": "latest"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "vite": "latest"
+  },
+  "build": {
+    "appId": "com.tokyohorizon.game",
+    "productName": "东京地平线",
+    "asar": false,
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.ico",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "dir"
+      ],
+      "icon": "build/icon.ico",
+      "executableName": "东京地平线"
+    }
+  }
+}

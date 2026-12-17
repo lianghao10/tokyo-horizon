@@ -1,0 +1,8 @@
+node_modules/
+dist/
+release/
+raw_assets/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
